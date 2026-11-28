@@ -1171,8 +1171,8 @@
  },
  {
   "id": "nightly-maintenance",
-  "title": "Why is the server down at night, and when does it come back?",
-  "text": "Why is the server down at night, and when does it come back?\nThe server goes down every night for maintenance: it is down from 2:00 AM to 5:00 AM Central, and it is back up by 5:00 AM. If you try to join during those hours and cannot get in, that is the nightly maintenance window, not a crash — nothing is wrong with your game or your connection.\nMaintenance is when updates are installed and the server is looked after, so the days run smoothly. Just wait until 5:00 AM Central and join as usual. The same hours apply every night. When does the server come back up? The server comes back up by 5:00 AM Central every morning. What time is the maintenance? The maintenance time is 2:00 AM to 5:00 AM Central, every night. The maintenance ends at 5:00 AM Central: that is the time the server comes back up, every morning, and you can join again as usual."
+  "title": "Why is the server locked at night, and when can I join again?",
+  "text": "Why is the server locked at night, and when can I join again? The server stays up all night now — it no longer shuts down for hours. From 2:00 AM to 5:00 AM Central the server is whitelisted: if you are already playing you can stay until you log off, but you cannot join during those hours. There is one short stop for a backup snapshot at about 2:25 AM Central, lasting about 10 to 15 minutes, and the server is back by 3:10 AM at the latest. At 5:00 AM Central the whitelist turns off and anyone can join again. If you cannot join between 2:00 and 5:00 AM, that is the nightly lockout, not a crash — nothing is wrong with your game or your connection."
  },
  {
   "id": "zombie-charge",
