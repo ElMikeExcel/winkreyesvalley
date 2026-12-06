@@ -176,6 +176,13 @@
       .guide-item .g-band { font-size: 13px; font-weight: 600; color: var(--ink-soft); text-align: right; flex: none; }
       .guide-item .g-band .arr { color: var(--green); font-weight: 800; margin-left: 6px; }
 
+      .row-pack {
+        font: inherit; font-weight: 700; color: var(--green);
+        background: none; border: none; padding: 0; cursor: pointer;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      .row-pack:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
       /* Tappable packs + detail sheet */
       .tappable { cursor: pointer; }
       .tappable:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
@@ -905,6 +912,8 @@
         });
         sheet.hidden = false;
         sheet.scrollTop = 0;
+        sheet.classList.add("open");
+        backdrop.classList.add("open");
         requestAnimationFrame(function () {
           sheet.classList.add("open");
           backdrop.classList.add("open");
@@ -964,6 +973,63 @@
         if (!h) return;
         Object.keys(PACKS).forEach(function (code) {
           if (PACKS[code].name === h.textContent.trim()) wire(card, code);
+        });
+      });
+
+      // Names on this page that differ from their PACKS names.
+      var NAME_ALIASES = {
+        "Enchantment Challenges (free tier)": "M-25",
+        "Enchantment Challenges (premium tier)": "M-26",
+        "Craftenmine's Harvester Event": "M-33",
+        "Craftenmine\u2019s Harvester Event": "M-33"
+      };
+      function codeForName(name) {
+        name = name.trim();
+        if (NAME_ALIASES[name]) return NAME_ALIASES[name];
+        var found = null;
+        Object.keys(PACKS).forEach(function (code) {
+          if (PACKS[code].name === name) found = code;
+        });
+        return found;
+      }
+
+      // The path / side-trip cards on this page use .step markup (the Space
+      // build's .live-card selector matches nothing here) — wire them by name.
+      document.querySelectorAll(".step").forEach(function (card) {
+        if (card.classList.contains("tappable")) return;
+        var h = card.querySelector("h3");
+        if (!h) return;
+        var code = codeForName(h.textContent);
+        if (code) wire(card, code);
+      });
+      // Seasonal trio card whose heading differs from its PACKS name.
+      document.querySelectorAll(".trio-card").forEach(function (card) {
+        if (card.classList.contains("tappable")) return;
+        var h = card.querySelector("h3");
+        if (!h) return;
+        var code = codeForName(h.textContent);
+        if (code) wire(card, code);
+      });
+
+      // Static level table: turn each pack name inside .pack-name into its
+      // own tappable button for that pack's sheet.
+      document.querySelectorAll(".pack-name").forEach(function (span) {
+        var parts = span.textContent.split("\u00b7");
+        span.textContent = "";
+        parts.forEach(function (part, idx) {
+          if (idx > 0) span.appendChild(document.createTextNode(" \u00b7 "));
+          var label = part.trim();
+          var matchName = label.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s*\u2014.*$/, "").trim();
+          var code = codeForName(matchName);
+          if (!code) { span.appendChild(document.createTextNode(label)); return; }
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "row-pack";
+          btn.textContent = label;
+          btn.setAttribute("aria-haspopup", "dialog");
+          btn.setAttribute("aria-label", PACKS[code].name + " \u2014 view pack details");
+          btn.addEventListener("click", function () { openSheet(code); });
+          span.appendChild(btn);
         });
       });
 
@@ -1027,7 +1093,7 @@
         var arr = document.createElement("span"); arr.className = "arr"; arr.setAttribute("aria-hidden", "true"); arr.textContent = "\u203A";
         right.appendChild(arr);
         b.appendChild(left); b.appendChild(right);
-        b.addEventListener("click", function () { openSheet(entry.code); });
+        b.setAttribute("data-code", entry.code);
         return b;
       }
 
@@ -1092,6 +1158,12 @@
       guideNum.addEventListener("change", function () { renderGuide(guideNum.value); });
       guideChips.forEach(function (chip) {
         chip.addEventListener("click", function () { renderGuide(chip.getAttribute("data-level")); });
+      });
+      // One delegated listener owns finder-result taps: it survives every
+      // renderGuide re-render and reads the pack code off the result button.
+      guideResults.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest(".guide-item") : null;
+        if (b && b.getAttribute("data-code")) openSheet(b.getAttribute("data-code"));
       });
       renderGuide(25);
     </script>
