@@ -102,6 +102,149 @@
         .step { padding: 14px; gap: 12px; }
       }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+      /* Ladder table */
+      .ladder-note {
+        background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green);
+        border-radius: 10px; padding: 14px 16px; font-size: 14.5px; color: var(--ink-soft); margin-bottom: 16px;
+      }
+      .ladder-note strong { color: var(--ink); }
+      .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+      table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      th, td { text-align: left; padding: 13px 18px; vertical-align: middle; }
+      thead th {
+        font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
+        background: var(--surface-2); border-bottom: 1px solid var(--line);
+      }
+      tbody tr { border-top: 1px solid var(--line); }
+      tbody tr:first-child { border-top: none; }
+      tbody tr.next-up { background: var(--green-soft); }
+      td .pack-name { font-weight: 700; }
+      td .pack-code { color: var(--ink-faint); font-size: 13px; font-weight: 600; }
+      .gate { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 18px; }
+      .status { font-weight: 700; font-size: 14px; }
+      .status.next { color: var(--green); }
+      .status.locked { color: var(--ink-faint); font-weight: 600; }
+      .status .sub, td .sub { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; }
+
+      @media (max-width: 640px) {
+        thead { display: none; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        tbody tr { padding: 6px 0; }
+        td { padding: 6px 18px; }
+        td:first-child { padding-top: 14px; }
+        td:last-child { padding-bottom: 14px; }
+        td[data-label]::before {
+          content: attr(data-label);
+          display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+          text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px;
+        }
+      }
+      /* Level guide */
+      .guide-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px;
+      }
+      .guide-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+      .guide-level-wrap { display: flex; align-items: baseline; gap: 10px; }
+      .guide-level-label { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+      .guide-level-num { font-family: "Bricolage Grotesque", sans-serif; font-size: 46px; font-weight: 800; line-height: 1; min-width: 78px; }
+      .guide-slider { flex: 1 1 200px; accent-color: var(--green); height: 36px; cursor: pointer; }
+      .guide-num-input {
+        width: 88px; font: inherit; font-weight: 700; color: var(--ink);
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      }
+      .guide-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .guide-chip {
+        font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 36px;
+        color: var(--ink-soft); background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 99px; padding: 7px 13px;
+      }
+      .guide-chip[aria-pressed="true"] { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+      .guide-results { margin-top: 22px; display: grid; gap: 22px; }
+      .guide-group h3 { font-size: 16px; margin-bottom: 8px; }
+      .guide-group .empty { font-size: 14.5px; color: var(--ink-soft); }
+      .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .guide-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        width: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--ink);
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+      }
+      .guide-item:hover { border-color: var(--green); }
+      .guide-item:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+      .guide-item .g-name { font-weight: 700; }
+      .guide-item .g-code { color: var(--ink-faint); font-size: 13px; font-weight: 600; margin-left: 6px; }
+      .guide-item .g-band { font-size: 13px; font-weight: 600; color: var(--ink-soft); text-align: right; flex: none; }
+      .guide-item .g-band .arr { color: var(--green); font-weight: 800; margin-left: 6px; }
+
+      /* Tappable packs + detail sheet */
+      .tappable { cursor: pointer; }
+      .tappable:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+      .live-card.tappable:hover, .trio-card.tappable:hover { border-color: var(--green); }
+      tbody tr.tappable:hover td { background: var(--surface-2); }
+      tbody tr.tappable.next-up:hover td { background: var(--green-soft); }
+      .details-hint {
+        display: inline-flex; align-items: center; gap: 4px;
+        margin-top: 12px; font-size: 12.5px; font-weight: 800; color: var(--green);
+      }
+      .details-hint .arr { font-size: 14px; line-height: 1; }
+      tr .details-hint { margin-top: 4px; }
+      .sheet-backdrop {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(10, 18, 12, .55);
+        opacity: 0; pointer-events: none; transition: opacity .2s ease;
+      }
+      .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+      .sheet {
+        position: fixed; z-index: 51; left: 50%; bottom: 0;
+        transform: translate(-50%, 105%);
+        width: min(620px, 100%); max-height: 88dvh; overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-bottom: none;
+        border-radius: 20px 20px 0 0;
+        padding: 10px 24px 32px;
+        transition: transform .25s ease;
+        box-shadow: 0 -12px 44px rgba(0,0,0,.28);
+      }
+      .sheet.open { transform: translate(-50%, 0); }
+      @media (min-width: 700px) {
+        .sheet { bottom: auto; top: 50%; transform: translate(-50%, -46%); border-bottom: 1px solid var(--line); border-radius: 20px; opacity: 0; pointer-events: none; transition: transform .25s ease, opacity .2s ease; }
+        .sheet.open { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+      }
+      .sheet .grab { width: 42px; height: 5px; border-radius: 99px; background: var(--line); margin: 4px auto 14px; }
+      @media (min-width: 700px) { .sheet .grab { display: none; } }
+      .sheet-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .sheet .code { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--green); }
+      .sheet h2 { font-size: 28px; margin-top: 3px; }
+      .sheet-close {
+        flex: none; width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+        font-size: 20px; line-height: 1; cursor: pointer;
+      }
+      .sheet .status-line { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .sheet .band-line { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+      .sheet-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin-top: 18px; }
+      .sheet-stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+      .sheet-stat .n { font-family: "Bricolage Grotesque", sans-serif; font-size: 26px; font-weight: 800; line-height: 1.05; }
+      .sheet-stat .l { margin-top: 3px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
+      .sheet h3 { font-size: 16px; margin-top: 22px; margin-bottom: 8px; }
+      .sheet .about { font-size: 15px; color: var(--ink-soft); }
+      .sheet ul { margin: 0; padding-left: 20px; font-size: 15px; color: var(--ink-soft); }
+      .sheet ul li + li { margin-top: 5px; }
+      .sheet ul strong, .sheet .about strong { color: var(--ink); }
+      .sheet .fight { font-size: 15px; color: var(--ink-soft); }
+      .sheet .fight strong { color: var(--ink); }
+      .sheet .mobs-note {
+        margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft);
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 14px;
+      }
+      .sheet .mobs-note strong { color: var(--ink); }
+      .sheet-stat .n.not-counted { color: var(--ink-faint); }
+      body.sheet-locked { overflow: hidden; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
     </style>
   </head>
   <body>
@@ -118,6 +261,94 @@
         <div class="label">How the path works</div>
         <p>Everything starts at the <strong>Adventurers Guild Hub</strong> — type <strong>/ag</strong> in game. From there, the hub teleporter takes you to every world on this path. Locked steps aren&rsquo;t on a calendar: each one opens automatically when enough of the valley&rsquo;s active players reach its level, in the order below. Curious about the release mechanics? The <a href="roadmap.html" style="color:#bcdcc4">Expansion Roadmap</a> has the fleet-side view.</p>
       </div>
+
+      <section aria-labelledby="guide-h">
+        <div class="sec-head"><h2 id="guide-h">What should I be playing?</h2><span class="count">Level guide</span></div>
+        <p class="sec-sub">Set your level and the guide sorts the roadmap for you: what&rsquo;s <strong>live and in your range right now</strong>, what sits <strong>at your level</strong> on the ladder and the fixed bands, and the <strong>next unlocks ahead</strong> of you. It&rsquo;s built from the same bands and gates listed on this page &mdash; tap any result for that pack&rsquo;s full details.</p>
+        <div class="guide-card">
+          <div class="guide-controls">
+            <div class="guide-level-wrap">
+              <span class="guide-level-label" id="guide-level-label">Your level</span>
+              <span class="guide-level-num" id="guide-level-num">25</span>
+            </div>
+            <input class="guide-slider" id="guide-slider" type="range" min="0" max="200" step="1" value="25" aria-labelledby="guide-level-label" />
+            <input class="guide-num-input" id="guide-num" type="number" min="0" max="200" step="1" value="25" aria-label="Type your level instead" />
+          </div>
+          <div class="guide-chips" role="group" aria-label="Quick levels">
+            <button class="guide-chip" type="button" data-level="1" aria-pressed="false">Just starting &middot; 1</button>
+            <button class="guide-chip" type="button" data-level="25" aria-pressed="true">Roster today &middot; 25</button>
+            <button class="guide-chip" type="button" data-level="60" aria-pressed="false">Mid-climb &middot; 60</button>
+            <button class="guide-chip" type="button" data-level="100" aria-pressed="false">Level 100</button>
+            <button class="guide-chip" type="button" data-level="140" aria-pressed="false">The finale &middot; 140</button>
+          </div>
+          <div class="guide-results" id="guide-results"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Levels</th><th scope="col">What to play</th><th scope="col">How it opens</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Levels"><span class="gate">0&ndash;10</span></td>
+                <td data-label="What to play"><span class="pack-name">Adventurers Guild Hub &middot; Goblin Kingdom &middot; Primis</span></td>
+                <td data-label="How it opens"><span class="status next">Live now</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">10&ndash;20</span></td>
+                <td data-label="What to play"><span class="pack-name">Primis &middot; Story Mode Chapter One</span></td>
+                <td data-label="How it opens"><span class="status next">Live now</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">20&ndash;35</span></td>
+                <td data-label="What to play"><span class="pack-name">The Oasis &middot; Story Mode Chapter One &middot; Yggdrasil</span><span class="sub">Yggdrasil is dynamic &mdash; dial it to your level and climb</span></td>
+                <td data-label="How it opens"><span class="status next">Live now</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">35&ndash;50</span></td>
+                <td data-label="What to play"><span class="pack-name">The Catacombs (35) &middot; The Sewers (40) &middot; The Invasion (45)</span></td>
+                <td data-label="How it opens"><span class="status locked">Ladder gates</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">50&ndash;65</span></td>
+                <td data-label="What to play"><span class="pack-name">Iron League Arena (band 50&ndash;100) &middot; Steamworks (50) &middot; Knight&rsquo;s Castle (55) &middot; Hallosseum (60) &middot; Bone Monastery (65)</span><span class="sub">Story Mode and The Oasis both end at 55 &mdash; the arena bridges the stretch</span></td>
+                <td data-label="How it opens"><span class="status locked">Fixed band + ladder gates</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">65&ndash;80</span></td>
+                <td data-label="What to play"><span class="pack-name">Dark Cathedral (70) &middot; Beasts Sanctuary (75) &middot; The Ruins (80)</span></td>
+                <td data-label="How it opens"><span class="status locked">Ladder gates</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">80&ndash;100</span></td>
+                <td data-label="What to play"><span class="pack-name">Under Grove (85) &middot; Colosseum (90) &middot; Frost Palace (95) &middot; Dark Spire (100)</span></td>
+                <td data-label="How it opens"><span class="status locked">Ladder gates</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">100&ndash;120</span></td>
+                <td data-label="What to play"><span class="pack-name">Diamond League Arena (band 100&ndash;200) &middot; Pirate Ship (105) &middot; Airship (110) &middot; Craftenmine&rsquo;s Laboratory (115)</span></td>
+                <td data-label="How it opens"><span class="status locked">Fixed band + ladder gates</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">120&ndash;140</span></td>
+                <td data-label="What to play"><span class="pack-name">Vampire Manor</span><span class="sub">Band 120&ndash;140 &mdash; the last gate on the ladder</span></td>
+                <td data-label="How it opens"><span class="status locked">Ladder gate 120</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">140&ndash;180</span></td>
+                <td data-label="What to play"><span class="pack-name">Binder of Worlds &mdash; the finale &middot; Diamond League Arena</span></td>
+                <td data-label="How it opens"><span class="status locked">Auto-release on DUE at highest level killed 140+</span></td>
+              </tr>
+              <tr>
+                <td data-label="Levels"><span class="gate">180&ndash;200</span></td>
+                <td data-label="What to play"><span class="pack-name">Diamond League Arena</span><span class="sub">The permanent endgame challenge sink</span></td>
+                <td data-label="How it opens"><span class="status locked">Fixed band 100&ndash;200</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">Ladder packs open on their own when a strict majority of the active roster reaches the gate &mdash; the levels above are the gates, in storyline order. Dynamic packs (Yggdrasil, North Pole) scale to whoever walks in, at any level, and the Enchantment Challenges run their own ranges alongside everything (free tier 0&ndash;200, premium 0&ndash;100).</p>
+      </section>
 
       <section aria-labelledby="path-h">
         <div class="sec-head"><h2 id="path-h">The path</h2><span class="count">27 steps · 6 live · 21 coming soon</span></div>
@@ -452,5 +683,417 @@
       </footer>
 
     </main>
+
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" hidden>
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-top">
+        <div>
+          <div class="code" id="sheet-code"></div>
+          <h2 id="sheet-name"></h2>
+        </div>
+        <button class="sheet-close" id="sheet-close" type="button" aria-label="Close details">&times;</button>
+      </div>
+      <div class="status-line"><span class="tag" id="sheet-tag"></span><span class="band-line" id="sheet-band"></span></div>
+      <div class="sheet-stats" id="sheet-stats"></div>
+      <p class="mobs-note" id="sheet-mobs-note"></p>
+      <h3>About this pack</h3>
+      <p class="about" id="sheet-about"></p>
+      <div id="sheet-fights-wrap" hidden>
+        <h3>Headline fights</h3>
+        <p class="fight" id="sheet-fights"></p>
+      </div>
+      <h3>What&rsquo;s unique</h3>
+      <ul id="sheet-unique"></ul>
+    </div>
+
+
+    <script>
+      var PACKS = {
+        "M-01": { name: "Adventurers Guild Hub", tag: "Live", tagClass: "live", band: "The home base — no level band",
+          stats: [["5", "Quests"], ["1", "Hub world"], ["5", "Gear ranks"]],
+          about: "The front door of the server. Every quest line starts here, the class trials run here, and the guild\u2019s own arena gear ladder is earned here.",
+          unique: ["<strong>5-rank arena gear ladder</strong> — the Guild Invictus set, climbing to Protection 5.", "Class trials live at the Hub.", "Its 5 quests (<em>ag_*</em>) are the first quests a new player ever takes."] },
+        "M-02": { name: "Primis", tag: "Live", tagClass: "live", band: "Levels 0–20 · fixed band · Released Nov 15, 2026",
+          stats: [["105", "Quests"], ["3", "Dungeons & worlds"], ["290", "Bosses"]],
+          about: "The biggest quest pack in the library — a full opening campaign. The Primis adventure world carries the main quest line, and two instanced dungeons ride on the same pack.",
+          fights: "The main quest builds to the <strong>Goblin King</strong> (level 9). Two more headline dungeons sit inside the pack: the <strong>Blood Temple</strong> sanctum (level 20) and the <strong>Gladius Invasion</strong> dungeon.",
+          unique: ["<strong>105 quests</strong> — more than any other pack, by a wide margin.", "Blood Temple and Gladius Invasion are separate dungeons that ship inside Primis.", "Primis gear sits at about Protection 3 — the first real tier after Goblin Kingdom."] },
+        "M-06": { name: "Story Mode Chapter One", tag: "Live", tagClass: "live", band: "Levels 10–55 · fixed band · Released Dec 1, 2026",
+          stats: [["10", "Quests"], ["10", "Dungeons"], ["185", "Bosses"]],
+          about: "A 10-quest story chain that runs through 10 separate dungeons — the Bridge, the Cave, the City, the Climb, the Deep Mines, the Mines, the Nether Bell, the Nether Wastes, the Palace, and the Quarry.",
+          unique: ["The <strong>\u201cof Eternity\u201d quest gear set</strong> — top piece at Protection 6.", "One quest chain, ten dungeons: each chapter leg is its own dungeon.", "Runs to level 55, so it carries the roster long past the early game."] },
+        "M-08": { name: "The Oasis", tag: "Live", tagClass: "live", band: "Levels 20–55 · fixed band · Released Dec 1, 2026",
+          stats: [["75", "Quests"], ["2", "Dungeons & worlds"], ["231", "Bosses"]],
+          about: "The second giant quest pack. The Oasis adventure world runs levels 20–55, capped by the Oasis Pyramid sanctum at level 55.",
+          unique: ["<strong>5 native quest gear sets</strong> — the most of any pack in the library.", "75 quests and 231 bosses — second only to Primis in size.", "The Pyramid sanctum is the pack\u2019s level-55 finale."] },
+        "M-11": { name: "Goblin Kingdom", tag: "Live", tagClass: "live", band: "Authored levels 1–10 · Released Dec 1, 2026",
+          stats: [["12", "Quests"], ["1", "Dungeon"], ["58", "Bosses"]],
+          about: "The starter kingdom — a 12-quest chain in one instanced dungeon world, authored for levels 1–10. It\u2019s the first real campaign a new player runs after the Hub.",
+          unique: ["The cleanest quest chain in the library — authored tiers 1 through 10, end to end.", "58 bosses packed into a starter-sized kingdom.", "Goblin gear (Protection 2–3) is the first rung of the server\u2019s gear ladder."] },
+        "M-25": { name: "Enchantment Challenges — Free", tag: "Live", tagClass: "live", band: "Challenge range 0–200 · Released Dec 1, 2026",
+          stats: [["0", "Quests"], ["10", "Challenge sanctums"]],
+          about: "A utility pack, not a story pack: ten enchantment challenge sanctums. There\u2019s no quest line — the challenges themselves are the content.",
+          unique: ["10 instanced challenge rooms in the free tier.", "Built for repeat runs, not a one-time clear."] },
+        "M-26": { name: "Enchantment Challenges — Premium", tag: "Live", tagClass: "live", band: "Challenge range 0–100 · Released Dec 1, 2026",
+          stats: [["0", "Quests"], ["10", "Challenge sanctums"]],
+          about: "The premium tier of the enchantment challenges: ten more challenge sanctums alongside the free set.",
+          unique: ["10 premium challenge rooms, separate from the free tier\u2019s 10.", "No quests — pure challenge content."] },
+        "M-12": { name: "Yggdrasil", tag: "Live", tagClass: "live", band: "Dynamic — level dialed at entry · Released Dec 2, 2026",
+          stats: [["6", "Quests"], ["1", "Dynamic realm"]],
+          about: "A dynamic realm: the level is chosen in steps when you enter, and the mobs and loot scale to it. Because it\u2019s already released and dialable, it\u2019s the tool the roster is climbing with right now.",
+          unique: ["Home of the <strong>Trickster\u2019s set</strong> — a native 4-piece quest set (Protection 5).", "Dial-up scaling means it stays useful at any roster level — it\u2019s how Jester and Marvin push toward the 35 gate."] },
+        "M-43": { name: "Basic Furniture Pack", tag: "Live", tagClass: "live", band: "Shop pack — no level band · Released Nov 14, 2026",
+          stats: [["0", "Quests"], ["0", "Dungeons"], ["0", "Bosses"]],
+          about: "Not a world — a furniture catalogue. The pieces are bought in game through the FMM shop and placed in your own builds.",
+          unique: ["Released through the <strong>FMM shop</strong>: buy pieces in game with <strong>/fmm shop</strong>.", "The only \u201crelease\u201d on the page that\u2019s a shop listing instead of a world."] },
+        "M-30": { name: "North Pole", tag: "Seasonal · Live", tagClass: "seasonal", band: "Dynamic · December seasonal · Released Dec 1, 2026",
+          stats: [["0", "Quests"], ["1", "Minidungeon"]],
+          about: "The December seasonal: one festive minidungeon, live for the holidays and gone when the season turns.",
+          unique: ["Calendar-driven, not ladder-driven — it returns every December.", "A dynamic minidungeon, so it scales to whoever walks in."] },
+        "M-03": { name: "The Catacombs", tag: "Next up", tagClass: "wait", band: "Gate 35 · dynamic — level scales to the entrant",
+          stats: [["1", "Quest"], ["1", "Lair dungeon"], ["2", "Bosses"], ["3", "Minibosses"], ["9", "New elite mobs"]],
+          about: "One island world with three zones — the island surface, the catacombs below, and the sea around it. One lair dungeon with three difficulties (normal, hard, mythic), 30 authored spawn points, and a single bounty quest, \u201cCatacomb Island Adventure!\u201d, given by Eizen Silversword, the pack\u2019s only NPC.",
+          fights: "<strong>The Rattler</strong> (skeleton — the dungeon\u2019s objective boss; summons Unturned reinforcements) and <strong>The Forgotten</strong> (a mimic boss hiding in the tier-15 treasure chest). Minibosses: <strong>Terragog</strong> the spider, <strong>Gnomes Bones</strong>, and <strong>The Devourer</strong>, an elder guardian in the sea.",
+          unique: ["67 custom items, including two full dropped loot families — <strong>Crypt</strong> (from The Forgotten) and <strong>Rattler</strong> (from The Rattler).", "4 treasure chests hidden around the island — one of them is the mimic.", "No gear set: the quest pays a single reward trident, and the families drop as loot instead.", "Fully censused file-by-file on Dec 3, 2026 — the counts above are exact."] },
+        "M-04": { name: "The Sewers", tag: "Locked", tagClass: "wait", band: "Gate 40 · dynamic",
+          stats: [["0", "Quests"], ["1", "Minidungeon"]],
+          about: "A dynamic minidungeon — a sewer maze that scales to the entrant. No authored quests: its value is kills and loot.",
+          unique: ["<strong>2 dropped loot families</strong> that generate scaled at the level you dial in.", "A SIDE pack by design — no quest line, the dungeon is the content."] },
+        "M-05": { name: "The Invasion", tag: "Locked", tagClass: "wait", band: "Gate 45 · dynamic",
+          stats: [["0", "Quests"], ["1", "Minidungeon"]],
+          about: "A dynamic minidungeon built around an invasion. No authored quests — kills and loot only.",
+          unique: ["Scales to the entrant, so it re-gears you at the level you fight it."] },
+        "M-07": { name: "Steamworks", tag: "Locked", tagClass: "wait", band: "Gate 50 · dynamic",
+          stats: [["0", "Quests"], ["1", "Lair"]],
+          about: "A dynamic lair dungeon. No authored quests — a SIDE pack whose value is the fight and the scaled loot.",
+          unique: ["Lands at gate 50, right where Iron League\u2019s band opens — the two season each other."] },
+        "M-09": { name: "Knight\u2019s Castle", tag: "Locked", tagClass: "wait", band: "Gate 55 · dynamic",
+          stats: [["0", "Quests"], ["1", "Lair"]],
+          about: "A dynamic castle lair. No authored quests — kills and loot only.",
+          unique: ["Its gate (55) is the exact level Story Mode and The Oasis both end — it opens right as the big quest packs run out."] },
+        "M-10": { name: "Hallosseum", tag: "Locked", tagClass: "wait", band: "Gate 60 · dynamic",
+          stats: [["0", "Quests"], ["1", "Arena lair"]],
+          about: "An arena-style dynamic lair — a colosseum fight pit that scales to the entrant. No authored quests.",
+          unique: ["Arena format inside a lair dungeon — waves in a pit rather than a crawl."] },
+        "M-13": { name: "Bone Monastery", tag: "Locked", tagClass: "wait", band: "Gate 65 · dynamic",
+          stats: [["0", "Quests"], ["1", "Dungeon"]],
+          about: "A dynamic instanced dungeon. No authored quests — a SIDE pack for kills and scaled loot.",
+          unique: ["One of the five straight quest-free ladder packs between 55 and 80 — the climb\u2019s loot-and-kills stretch."] },
+        "M-14": { name: "Dark Cathedral", tag: "Locked", tagClass: "wait", band: "Gate 70 · dynamic",
+          stats: [["0", "Quests"], ["1", "Lair"]],
+          about: "A dynamic lair dungeon. No authored quests.",
+          unique: ["Drops the <strong>\u201cCursed\u201d loot family</strong>, generated scaled at the dialed level."] },
+        "M-15": { name: "Beasts Sanctuary", tag: "Locked", tagClass: "wait", band: "Gate 75 · dynamic",
+          stats: [["0", "Quests"], ["1", "Lair"]],
+          about: "A dynamic lair dungeon. No authored quests — kills and loot only.",
+          unique: ["The last of the 55–80 stretch before quest content returns at The Ruins."] },
+        "M-16": { name: "The Ruins", tag: "Locked", tagClass: "wait", band: "Gate 80 · dynamic",
+          stats: [["5", "Quests"], ["1", "Dynamic world"]],
+          about: "Questing returns: 5 authored quests in a dynamic world — the first quest pack on the ladder since Yggdrasil.",
+          unique: ["Ships a <strong>partial quest gear set</strong> (missing chest and legs as authored) — being completed in its release pass."] },
+        "M-17": { name: "Under Grove", tag: "Locked", tagClass: "wait", band: "Gate 85 · dynamic",
+          stats: [["0", "Quests"], ["1", "Lair"]],
+          about: "A dynamic lair dungeon. No authored quests — a SIDE pack for kills and scaled loot.",
+          unique: ["A breather lair between the two quest packs of the 80s (Ruins at 80, Colosseum at 90)."] },
+        "M-18": { name: "Colosseum", tag: "Locked", tagClass: "wait", band: "Gate 90 · dynamic",
+          stats: [["4", "Quests"], ["1", "Lair"]],
+          about: "A dynamic colosseum lair with 4 authored quests — quest content inside an arena setting.",
+          unique: ["A <strong>near-complete quest set</strong>: its pieces were chance-decayed as authored — being fixed in its release pass."] },
+        "M-19": { name: "Frost Palace", tag: "Locked", tagClass: "wait", band: "Gate 95 · dynamic",
+          stats: [["0", "Quests"], ["1", "Sanctum"]],
+          about: "A dynamic sanctum dungeon. No authored quests — kills and loot only.",
+          unique: ["The last stop before the level-100 pile-up (Dark Spire\u2019s gate, Diamond League\u2019s opening, Iron League\u2019s close)."] },
+        "M-20": { name: "Dark Spire", tag: "Locked", tagClass: "wait", band: "Gate 100 · dynamic",
+          stats: [["0", "Quests"], ["1", "Dynamic world"]],
+          about: "A dynamic world at the level-100 gate. No authored quests.",
+          unique: ["Drops the <strong>\u201cArzag\u2019s War\u201d loot family</strong>.", "Gate 100 lands the same level Diamond League opens — a three-way convergence."] },
+        "M-21": { name: "Pirate Ship", tag: "Locked", tagClass: "wait", band: "Gate 105 · dynamic",
+          stats: [["4", "Quests"], ["1", "Minidungeon"]],
+          about: "A dynamic pirate-ship minidungeon with 4 authored quests.",
+          unique: ["Its quest rewards are <strong>food and chain rewards — no gear set</strong>, the only quest pack built that way."] },
+        "M-22": { name: "Airship", tag: "Locked", tagClass: "wait", band: "Gate 110 · dynamic",
+          stats: [["2", "Quests"], ["1", "Dynamic world"]],
+          about: "A dynamic airship world with 2 authored quests.",
+          unique: ["<strong>2 dropped loot families</strong> on top of its quests — quests and loot both."] },
+        "M-23": { name: "Craftenmine\u2019s Laboratory", tag: "Locked", tagClass: "wait", band: "Gate 115 · dynamic",
+          stats: [["0", "Quests"], ["1", "Sanctum"]],
+          about: "A dynamic sanctum — Craftenmine\u2019s lab. No authored quests.",
+          unique: ["The Craftenmine <strong>weapons and tools item packs</strong> ride on this content.", "The last ladder pack before Vampire Manor\u2019s endgame gate."] },
+        "M-28": { name: "Vampire Manor", tag: "Locked", tagClass: "wait", band: "Gate 120 · band 120–140 · dynamic",
+          stats: [["5", "Quests"], ["1", "Lair"]],
+          about: "The last gate on the ladder: a dynamic manor lair with 5 authored quests, authored to play across levels 120–140.",
+          unique: ["Drops the <strong>\u201cFanged\u201d loot family</strong>.", "Its band ends exactly where the finale begins — 140 is the hand-off to Binder of Worlds."] },
+        "M-31": { name: "Fireworks", tag: "Seasonal", tagClass: "seasonal", band: "The New Year turn · seasonal",
+          stats: [["0", "Quests"], ["1", "Event lair"]],
+          about: "The New Year celebration pack — an event lair that arrives as the year turns.",
+          unique: ["Calendar-driven: it opens with the New Year window, not the ladder."] },
+        "M-32": { name: "The Hallowed Haunt", tag: "Seasonal", tagClass: "seasonal", band: "Next October · seasonal · authored tiers 65–70",
+          stats: [["5", "Quests"], ["1", "Dynamic dungeon"]],
+          about: "The Halloween seasonal: a dynamic dungeon with 5 authored quests, written for tiers 65–70.",
+          unique: ["One of only two seasonals with a real quest line.", "Releases paired with the Harvester Event — one tap opens both, both retire at window close."] },
+        "M-33": { name: "Harvester Event", tag: "Seasonal", tagClass: "seasonal", band: "Next October · seasonal event",
+          stats: [["0", "Quests"]],
+          about: "The autumn seasonal event pack, paired with The Hallowed Haunt in a single October release.",
+          unique: ["An event pack, not a dungeon pack — timed event content.", "Shares the Hallowed Haunt\u2019s October window and its one-tap release."] },
+        "M-24": { name: "Iron League Arena", tag: "Auto-release on DUE", tagClass: "wait", band: "Fixed band 50–100",
+          stats: [["0", "Quests"], ["1", "Open arena"], ["50", "Waves"]],
+          about: "A 50-wave open arena. It releases itself when a strict majority of active players are in its 50–100 band.",
+          unique: ["The <strong>Iron Invictus gear ladder</strong> — arena rewards climb to Protection 7.", "The designed bridge across the 55–80 stretch, where both big quest packs have ended and the ladder packs carry no quests."] },
+        "M-27": { name: "Diamond League Arena", tag: "Auto-release on DUE", tagClass: "wait", band: "Fixed band 100–200",
+          stats: [["0", "Quests"], ["1", "Open arena"], ["50", "Waves"]],
+          about: "The second league arena: 50 waves, releasing itself when a strict majority of active players are in its 100–200 band. Its floor stays at 100, so its release timing is unchanged by the endgame band rulings.",
+          unique: ["The <strong>Diamond Invictus gear ladder</strong> — up to Protection 8, the top of the gear curve.", "Runs 20 levels past the finale — the permanent endgame challenge sink."] },
+        "M-29": { name: "Binder of Worlds", tag: "Auto-release on DUE", tagClass: "wait", band: "Fixed band 140–180 · the finale",
+          stats: [["0", "Quests"], ["1", "Instanced sanctum"]],
+          about: "The finale. One instanced sanctum that releases itself when a strict majority of active players have a highest level killed of 140 or more.",
+          unique: ["Its content is being <strong>re-levelled up to the 140–180 band</strong> as a maintained local patch, so the finale plays at the level its band promises.", "Starts exactly where Vampire Manor\u2019s band ends — the ladder hands off to it at 140."] }
+      };
+
+      // Mob/elite counts actually sourced by the pack census. Only The Catacombs
+      // was censused file-by-file for individual mob types (Dec 3, 2026); every
+      // other pack's census counted quests, dungeons, and bosses only.
+      var MOB_COUNTS = { "M-03": "9" };
+
+      var sheet = document.getElementById("sheet");
+      var backdrop = document.getElementById("sheet-backdrop");
+      var closeBtn = document.getElementById("sheet-close");
+      var lastFocus = null;
+
+      function openSheet(code) {
+        var p = PACKS[code];
+        if (!p) return;
+        lastFocus = document.activeElement;
+        document.getElementById("sheet-code").textContent = code;
+        document.getElementById("sheet-name").textContent = p.name;
+        var tag = document.getElementById("sheet-tag");
+        tag.textContent = p.tag;
+        tag.className = "tag " + p.tagClass;
+        document.getElementById("sheet-band").textContent = p.band;
+        var stats = document.getElementById("sheet-stats");
+        stats.innerHTML = "";
+        p.stats.forEach(function (s) {
+          var d = document.createElement("div");
+          d.className = "sheet-stat";
+          var n = document.createElement("div"); n.className = "n"; n.textContent = s[0];
+          var l = document.createElement("div"); l.className = "l"; l.textContent = s[1];
+          d.appendChild(n); d.appendChild(l); stats.appendChild(d);
+        });
+        var mobsNote = document.getElementById("sheet-mobs-note");
+        if (Object.prototype.hasOwnProperty.call(MOB_COUNTS, code)) {
+          mobsNote.innerHTML = "<strong>New mobs:</strong> " + MOB_COUNTS[code] + " elite mob types, counted file-by-file in the Dec 3, 2026 census of this pack.";
+        } else {
+          var nd = document.createElement("div");
+          nd.className = "sheet-stat";
+          var nn = document.createElement("div"); nn.className = "n not-counted"; nn.textContent = "\u2014";
+          var nl = document.createElement("div"); nl.className = "l"; nl.textContent = "New mobs";
+          nd.appendChild(nn); nd.appendChild(nl); stats.appendChild(nd);
+          mobsNote.innerHTML = "<strong>New mobs:</strong> no mob count was censused for this pack. The Dec 3, 2026 census counted its quests, dungeons, and bosses \u2014 not its individual mobs or elites \u2014 so there is no sourced number to show here.";
+        }
+        document.getElementById("sheet-about").innerHTML = p.about;
+        var fw = document.getElementById("sheet-fights-wrap");
+        if (p.fights) {
+          document.getElementById("sheet-fights").innerHTML = p.fights;
+          fw.hidden = false;
+        } else { fw.hidden = true; }
+        var ul = document.getElementById("sheet-unique");
+        ul.innerHTML = "";
+        p.unique.forEach(function (u) {
+          var li = document.createElement("li");
+          li.innerHTML = u;
+          ul.appendChild(li);
+        });
+        sheet.hidden = false;
+        sheet.scrollTop = 0;
+        requestAnimationFrame(function () {
+          sheet.classList.add("open");
+          backdrop.classList.add("open");
+        });
+        document.body.classList.add("sheet-locked");
+        closeBtn.focus();
+      }
+
+      function closeSheet() {
+        sheet.classList.remove("open");
+        backdrop.classList.remove("open");
+        document.body.classList.remove("sheet-locked");
+        setTimeout(function () { sheet.hidden = true; }, 260);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      closeBtn.addEventListener("click", closeSheet);
+      backdrop.addEventListener("click", closeSheet);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !sheet.hidden) closeSheet();
+      });
+
+      function wire(el, code) {
+        if (!PACKS[code]) return;
+        el.classList.add("tappable");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-haspopup", "dialog");
+        el.setAttribute("aria-label", PACKS[code].name + " — view pack details");
+        var hint = document.createElement("span");
+        hint.className = "details-hint";
+        hint.setAttribute("aria-hidden", "true");
+        hint.innerHTML = "Details <span class=\"arr\">&rsaquo;</span>";
+        if (el.tagName === "TR") {
+          var cell = el.querySelector("td:last-child");
+          if (cell) cell.appendChild(hint);
+        } else {
+          el.appendChild(hint);
+        }
+        el.addEventListener("click", function () { openSheet(code); });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(code); }
+        });
+      }
+
+      document.querySelectorAll(".live-card, .trio-card").forEach(function (card) {
+        var codeEl = card.querySelector(".code");
+        if (codeEl) wire(card, codeEl.textContent.trim());
+      });
+      document.querySelectorAll("tbody tr").forEach(function (row) {
+        var codeEl = row.querySelector(".pack-code");
+        if (codeEl) wire(row, codeEl.textContent.trim());
+      });
+      document.querySelectorAll(".trio-card").forEach(function (card) {
+        if (card.classList.contains("tappable")) return;
+        var h = card.querySelector("h3");
+        if (!h) return;
+        Object.keys(PACKS).forEach(function (code) {
+          if (PACKS[code].name === h.textContent.trim()) wire(card, code);
+        });
+      });
+
+      // Level guide — every band and gate below is the one already listed for
+      // that pack in PACKS above; nothing here introduces new numbers.
+      // kind "live": released, fixed band. kind "any": released, any level.
+      // kind "gate": ladder pack, opens at its gate. kind "band": fixed-band
+      // pack that auto-releases on DUE when the roster is in band.
+      var GUIDE = [
+        { code: "M-11", kind: "live", lo: 1, hi: 10 },
+        { code: "M-02", kind: "live", lo: 0, hi: 20 },
+        { code: "M-06", kind: "live", lo: 10, hi: 55 },
+        { code: "M-08", kind: "live", lo: 20, hi: 55 },
+        { code: "M-25", kind: "live", lo: 0, hi: 200 },
+        { code: "M-26", kind: "live", lo: 0, hi: 100 },
+        { code: "M-01", kind: "any" },
+        { code: "M-12", kind: "any" },
+        { code: "M-30", kind: "any" },
+        { code: "M-03", kind: "gate", gate: 35 },
+        { code: "M-04", kind: "gate", gate: 40 },
+        { code: "M-05", kind: "gate", gate: 45 },
+        { code: "M-07", kind: "gate", gate: 50 },
+        { code: "M-09", kind: "gate", gate: 55 },
+        { code: "M-10", kind: "gate", gate: 60 },
+        { code: "M-13", kind: "gate", gate: 65 },
+        { code: "M-14", kind: "gate", gate: 70 },
+        { code: "M-15", kind: "gate", gate: 75 },
+        { code: "M-16", kind: "gate", gate: 80 },
+        { code: "M-17", kind: "gate", gate: 85 },
+        { code: "M-18", kind: "gate", gate: 90 },
+        { code: "M-19", kind: "gate", gate: 95 },
+        { code: "M-20", kind: "gate", gate: 100 },
+        { code: "M-21", kind: "gate", gate: 105 },
+        { code: "M-22", kind: "gate", gate: 110 },
+        { code: "M-23", kind: "gate", gate: 115 },
+        { code: "M-28", kind: "gate", gate: 120 },
+        { code: "M-24", kind: "band", lo: 50, hi: 100 },
+        { code: "M-27", kind: "band", lo: 100, hi: 200 },
+        { code: "M-29", kind: "band", lo: 140, hi: 180 }
+      ];
+
+      var guideResults = document.getElementById("guide-results");
+      var guideSlider = document.getElementById("guide-slider");
+      var guideNum = document.getElementById("guide-num");
+      var guideLevelNum = document.getElementById("guide-level-num");
+      var guideChips = document.querySelectorAll(".guide-chip");
+
+      function guideItem(entry, label) {
+        var p = PACKS[entry.code];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "guide-item";
+        b.setAttribute("aria-haspopup", "dialog");
+        b.setAttribute("aria-label", p.name + " — view pack details");
+        var left = document.createElement("span");
+        var nm = document.createElement("span"); nm.className = "g-name"; nm.textContent = p.name;
+        var cd = document.createElement("span"); cd.className = "g-code"; cd.textContent = entry.code;
+        left.appendChild(nm); left.appendChild(cd);
+        var right = document.createElement("span"); right.className = "g-band";
+        right.appendChild(document.createTextNode(label));
+        var arr = document.createElement("span"); arr.className = "arr"; arr.setAttribute("aria-hidden", "true"); arr.textContent = "\u203A";
+        right.appendChild(arr);
+        b.appendChild(left); b.appendChild(right);
+        b.addEventListener("click", function () { openSheet(entry.code); });
+        return b;
+      }
+
+      function guideGroup(title, items, emptyText) {
+        var g = document.createElement("div"); g.className = "guide-group";
+        var h = document.createElement("h3"); h.textContent = title; g.appendChild(h);
+        if (!items.length) {
+          var e = document.createElement("p"); e.className = "empty"; e.textContent = emptyText; g.appendChild(e);
+        } else {
+          var ul = document.createElement("ul"); ul.className = "guide-list";
+          items.forEach(function (it) {
+            var li = document.createElement("li"); li.appendChild(it); ul.appendChild(li);
+          });
+          g.appendChild(ul);
+        }
+        return g;
+      }
+
+      function renderGuide(level) {
+        level = Math.round(Number(level));
+        if (isNaN(level)) level = 0;
+        level = Math.max(0, Math.min(200, level));
+        guideLevelNum.textContent = level;
+        if (document.activeElement !== guideSlider) guideSlider.value = level;
+        if (document.activeElement !== guideNum) guideNum.value = level;
+        guideChips.forEach(function (chip) {
+          chip.setAttribute("aria-pressed", String(Number(chip.getAttribute("data-level")) === level));
+        });
+
+        var playNow = [], atLevel = [], ahead = [];
+        GUIDE.forEach(function (e) {
+          if (e.kind === "any") {
+            playNow.push({ at: -1, el: guideItem(e, "Any level · Live") });
+          } else if (e.kind === "live") {
+            if (level >= e.lo && level <= e.hi) playNow.push({ at: e.lo, el: guideItem(e, "Levels " + e.lo + "\u2013" + e.hi + " · Live") });
+          } else if (e.kind === "gate") {
+            if (level >= e.gate) atLevel.push({ at: e.gate, el: guideItem(e, "Gate " + e.gate + " · passed") });
+            else ahead.push({ at: e.gate, el: guideItem(e, "Gate " + e.gate) });
+          } else if (e.kind === "band") {
+            if (level >= e.lo && level <= e.hi) atLevel.push({ at: e.lo, el: guideItem(e, "Band " + e.lo + "\u2013" + e.hi + " · in band") });
+            else if (level < e.lo) ahead.push({ at: e.lo, el: guideItem(e, "Band opens at " + e.lo) });
+          }
+        });
+        playNow.sort(function (a, b) { return a.at - b.at; });
+        atLevel.sort(function (a, b) { return a.at - b.at; });
+        ahead.sort(function (a, b) { return a.at - b.at; });
+
+        guideResults.innerHTML = "";
+        guideResults.appendChild(guideGroup("Play now — live and in your range",
+          playNow.map(function (x) { return x.el; }),
+          "Nothing live is written for this level."));
+        guideResults.appendChild(guideGroup("At your level — ladder gates passed & fixed bands",
+          atLevel.map(function (x) { return x.el; }),
+          "Nothing yet — the first ladder gate is The Catacombs at 35, and the first fixed band (Iron League Arena) opens at 50."));
+        guideResults.appendChild(guideGroup("Next unlocks ahead",
+          ahead.slice(0, 4).map(function (x) { return x.el; }),
+          "No unlocks left above this level — Diamond League (100\u2013200) is the permanent endgame."));
+      }
+
+      guideSlider.addEventListener("input", function () { renderGuide(guideSlider.value); });
+      guideNum.addEventListener("input", function () { renderGuide(guideNum.value); });
+      guideNum.addEventListener("change", function () { renderGuide(guideNum.value); });
+      guideChips.forEach(function (chip) {
+        chip.addEventListener("click", function () { renderGuide(chip.getAttribute("data-level")); });
+      });
+      renderGuide(25);
+    </script>
   </body>
 </html>
